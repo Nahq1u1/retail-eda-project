@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Add review{% endblock %}
+{% block body %}
+<div class="head"><div><small>02 &nbsp; / &nbsp; Review intake</small><h1>Add a customer review</h1></div></div>
+<div class="split"><section><form action="/intake" method="post" onsubmit="this.querySelector('button').textContent='Training and scoring…';this.querySelector('button').disabled=true">
+<input type="hidden" name="token" value="{{token}}">
+<div class="row"><label>Product<select name="clothing_id">{% for ext,name in items.items() %}<option value="{{ext}}">{{ext}} · {{name}}</option>{% endfor %}</select></label>
+<label>Event ID<input name="event_id" value="{{event_id}}" pattern="[a-z0-9-]{1,48}" required></label></div>
+<label>Review text<textarea name="message" rows="4" required minlength="8" maxlength="4000" placeholder="What did you notice about the fit or material?"></textarea></label>
+<div class="row"><label>Rating<select name="rating">{% for i in range(1,6) %}<option value="{{i}}">{{i}} / 5</option>{% endfor %}</select></label>
+<label>Would recommend<select name="recommended"><option value="no">No</option><option value="yes">Yes</option></select></label></div>
+<button>Save review and refresh model</button></form></section>
+<section class="tint"><small>Active model &nbsp; / &nbsp; Run {{run.RunID}}</small>
+<h2>{{"{:,}".format(run.ReviewRows)}} scored reviews</h2>
+<p>Only review text enters the classifier. The rating provides a training label.</p>
+<hr><b>What happens next</b>
+<p>A new event triggers a refit and a summary refresh. A negative prediction opens a case for staff review.</p>
+<p>Use sample text without personal details.</p></section></div>{% endblock %}

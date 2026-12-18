@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Catalog{% endblock %}
+{% block body %}
+<div class="head"><div><small>01 &nbsp; / &nbsp; Customer checkout</small><h1>Choose a product</h1></div><div class="meta">Model run {{run.RunID}} &nbsp; · &nbsp; {{ "{:,}".format(run.ReviewRows) }} scored reviews</div></div>
+<div class="tiles">
+{% for ext,name in items.items() %}{% set v=choices[ext] %}
+<section>
+<div class="swatch s{{ext}}"><strong>{{ext}}</strong><span>{{v.Color}} &nbsp; / &nbsp; {{v.Size}}</span></div>
+<div class="row"><h2>{{name}}</h2><b>{{v.PriceOverride|usd}}</b></div>
+<p>{{v.ReviewCount}} reviews &nbsp; · &nbsp; {{v.AvgRating}} / 5 stars</p>
+<form action="/quote" method="post">
+<input type="hidden" name="token" value="{{token}}"><input type="hidden" name="variant" value="{{v.VariantID}}">
+<label>Fulfillment<select name="channel"><option value="pickup">Pickup · {{v.QuantityOnHand}} in stock</option><option value="delivery">Delivery · {{online[ext]}} in stock</option></select></label>
+<div class="row"><label>Quantity<input type="number" name="qty" min="1" max="10" value="1" required></label>
+<label>Promotion<input type="text" name="code" placeholder="Optional" maxlength="20"></label></div>
+<button>Get quote</button></form></section>{% endfor %}
+</div><p>Use EDIT10 for 10% off during the demo promotion. Prices and stock are illustrative.</p>
+{% endblock %}

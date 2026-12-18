@@ -1,0 +1,6 @@
+*.csv -text
+*.joblib binary
+*.png binary
+*.docx binary
+*.sql text eol=lf
+*.py text eol=lf

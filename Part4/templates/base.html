@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Retail Edit{% endblock %} · Retail Edit</title>
+<link rel="stylesheet" href="{{url_for('static',filename='site.css')}}"></head>
+<body><header><div class="bar">
+<a href="/" class="logo"><i></i>Retail Edit</a><nav>
+{% for key,path,label in [('catalog','/','Catalog'),('intake','/intake','Add review'),('runs','/runs','Model runs'),('desk','/desk','Review desk'),('receipt','/orders','Orders')] %}
+<a href="{{path}}" {% if request.endpoint==key or (key=='catalog' and request.endpoint=='price') %}aria-current="page"{% endif %}>{{label}}</a>
+{% endfor %}</nav><small class="env">MySQL &nbsp; / &nbsp; Local demo</small>
+</div></header>
+<main>{% for m in get_flashed_messages() %}<aside role="status">{{m}}</aside>{% endfor %}
+{% block body %}{% endblock %}</main>
+<footer>Omnichannel retail &nbsp; / &nbsp; Database Systems &nbsp; · &nbsp; Part IV <span>Course demo &nbsp; · &nbsp; No real payments</span></footer>
+</body></html>

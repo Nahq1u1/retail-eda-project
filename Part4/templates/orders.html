@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Orders{% endblock %}
+{% block body %}
+<div class="head"><div><small>05 &nbsp; / &nbsp; Order history</small><h1>{% if order_id %}Order #{{order_id}} confirmed{% else %}Recent orders{% endif %}</h1></div><a href="/">Back to catalog</a></div>
+{% for o,x,line,pay,v,ship,c in rows %}<div class="split"><section>
+<div class="row"><h2>{{items[v.SKU.split('-')[1]]}}</h2><em>{{pay.PaymentStatus}}</em></div><p>Order #{{o.OrderID}} &nbsp; · &nbsp; {{v.SKU}} &nbsp; · &nbsp; {{line.Quantity}} × {{line.UnitPrice|usd}}</p>
+<dl><dt>Subtotal</dt><dd>{{o.Subtotal|usd}}</dd><dt>Discount</dt><dd>−{{o.DiscountAmount|usd}}</dd><dt>Tax and shipping</dt><dd>{{(o.TaxAmount+o.ShippingFee)|usd}}</dd>
+<dt class="total">Total paid</dt><dd class="total">{{o.TotalAmount|usd}}</dd></dl></section>
+<section class="tint"><small>{{o.Channel}} &nbsp; / &nbsp; Fulfillment</small><h2>{{'Packed for delivery' if ship else 'Union Square pickup'}}</h2>
+{% if ship %}<p>Tracking &nbsp; {{ship.TrackingNumber}}</p>{% endif %}
+<dl><dt>Stock after sale</dt><dd>{{x.Remaining}} units</dd><dt>Model at checkout</dt><dd>Run {{x.RunID}}</dd>
+<dt>Published advice</dt><dd>{{'Case ' ~ x.CaseID if x.CaseID else 'None'}}</dd></dl>
+{% if c %}<p>{{c.Advice}}</p>{% endif %}</section></div>
+{% else %}<section><p>No Part IV orders yet.</p></section>{% endfor %}
+{% endblock %}

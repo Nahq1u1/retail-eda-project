@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Review desk{% endblock %}
+{% block body %}
+<div class="head"><div><small>04 &nbsp; / &nbsp; Merchandise quality</small><h1>Review desk</h1></div><div class="meta">Negative predictions require human review</div></div>
+{% for case,r,event,ext,summary in rows %}
+<div class="split"><section><div class="row"><small>Case {{case.CaseID}} &nbsp; / &nbsp; {{event.EventKey}}</small><em>{{case.Status}}</em></div>
+<h2>{{items.get(ext,"Clothing")}} &nbsp; · &nbsp; {{ext}}</h2>
+<blockquote>{{messages[case.CaseID] or 'Source unavailable. Restore the original file.'}}</blockquote>
+<dl><dt>Rating</dt><dd>{{r.Rating}} / 5</dd><dt>Current text prediction</dt><dd>{{r.SentimentLabel}} &nbsp; {{r.SentimentScore}}</dd>
+<dt>Product mean</dt><dd>{{summary.AvgSentiment}} &nbsp; / &nbsp; {{summary.ReviewCount}} reviews</dd></dl>
+</section><section class="tint">
+{% if case.Status=='Open' and messages[case.CaseID] %}<h2>Staff decision</h2>
+<form action="/cases/{{case.CaseID}}" method="post"><input type="hidden" name="token" value="{{token}}">
+<label>Reviewer<input name="reviewer" required maxlength="60"></label>
+<label>Advice for future quotes<textarea name="advice" rows="3" maxlength="220" placeholder="Write a neutral note after checking the review."></textarea></label>
+<div class="row"><button name="status" value="Published">Publish advice</button><button class="quiet" name="status" value="Dismissed">Dismiss</button></div></form>
+{% elif case.Status!='Open' %}<small>Reviewed by {{case.Reviewer}}</small><h2>{{case.Status}}</h2><p>{{case.Advice or 'No change to the product page.'}}</p><a href="/">Check a new quote →</a>
+{% else %}<p>Review paused until the source is available.</p>{% endif %}
+</section></div>
+{% else %}<section><h2>No incoming cases</h2><p>New reviews classified as negative appear here.</p><a href="/intake">Add a review →</a></section>{% endfor %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Quote{% endblock %}
+{% block body %}
+<div class="head"><div><small>Customer checkout &nbsp; / &nbsp; Quote</small><h1>{{q.title}}</h1></div><a href="/">Change selection</a></div>
+<div class="split"><section><div class="row"><h2>{{q.fulfillment}}</h2><em>{{q.item.QuantityOnHand}} in stock</em></div>
+<p>{{q.item.SKU}} &nbsp; · &nbsp; {{q.item.Color}} &nbsp; / &nbsp; {{q.item.Size}}</p>
+<dl><dt>{{q.qty}} × {{q.item.PriceOverride|usd}}</dt><dd>{{q.subtotal|usd}}</dd><dt>Discount {{q.code}}</dt><dd>−{{q.discount|usd}}</dd><dt>Demo tax (8%)</dt><dd>{{q.tax|usd}}</dd><dt>Shipping</dt><dd>{{q.shipping|usd}}</dd>
+<dt class="total">Total</dt><dd class="total">{{q.total|usd}}</dd></dl>
+<form action="/checkout" method="post"><input type="hidden" name="token" value="{{token}}"><input type="hidden" name="quote" value="{{signed}}">
+<div class="row"><button name="payment" value="approve">Place demo order</button><button class="quiet" name="payment" value="decline">Test decline</button></div></form>
+<p>Quote valid for 15 minutes. Stock is checked again at payment.</p></section>
+<section class="tint"><small>Review summary &nbsp; / &nbsp; Run {{q.run}}</small><h2>{{q.item.AvgRating}} / 5 &nbsp; · &nbsp; {{q.item.ReviewCount}} reviews</h2>
+<p>{{q.negative}} predicted negative &nbsp; · &nbsp; {{q.item.AvgSentiment}} mean sentiment</p>
+<hr>{% if q.advice %}<small>Staff advice &nbsp; / &nbsp; Case {{q.advice.CaseID}}</small><blockquote>{{q.advice.Advice}}</blockquote>
+{% else %}<p>No staff advice has been published for this item.</p>{% endif %}
+<p>Sentiment reflects review text and has no effect on your price.</p>
+{% if q.channel=='delivery' %}<p>Delivery uses the sample address on file.</p>{% endif %}</section></div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Model runs{% endblock %}
+{% block body %}{% set now=runs[0] %}
+<div class="head"><div><small>03 &nbsp; / &nbsp; Review pipeline</small><h1>Model history</h1></div>
+<form action="/sync" method="post"><input type="hidden" name="token" value="{{token}}"><button class="quiet">Check inbox</button></form></div>
+<div class="metrics">{% for key,val in [('Scored reviews',"{:,}".format(now.ReviewRows)),('Mapped products',"{:,}".format(products)),('Holdout macro F1',"%.4f"|format(now.MacroF1)),('Negative recall',"%.4f"|format(now.NegativeRecall))] %}
+<div><small>{{key}}</small><strong>{{val}}</strong></div>{% endfor %}</div>
+<section><div class="row"><h2>Published runs</h2><span class="meta">4,529 fixed test reviews</span></div>
+<table><thead><tr><th>Run</th><th>Source SHA-256</th><th>Added</th><th>Fit rows</th><th>Scored</th><th>Macro F1</th><th>Neg. recall</th></tr></thead>
+<tbody>{% for r in runs %}<tr><td>{{r.RunID}} &nbsp; {% if loop.first %}<em>Active</em>{% endif %}</td><td><code>{{r.SourceHash[:12]}}</code></td><td>+{{r.NewRows}}</td><td>{{"{:,}".format(r.FitRows)}}</td><td>{{"{:,}".format(r.ReviewRows)}}</td><td>{{"%.4f"|format(r.MacroF1)}}</td><td>{{"%.4f"|format(r.NegativeRecall)}}</td></tr>{% endfor %}</tbody></table></section>
+<section><div class="row"><h2>Incoming reviews</h2><a href="/desk">Review desk →</a></div>
+{% if recent %}<table><thead><tr><th>Event</th><th>Product</th><th>Rating</th><th>Before refit</th><th>Current prediction</th></tr></thead>
+<tbody>{% for event,review,ext in recent %}<tr><td>{{event.EventKey}}</td><td>{{ext}}</td><td>{{review.Rating}} / 5</td><td>{{event.InitialLabel}} &nbsp; {{event.InitialScore}}</td><td>{{review.SentimentLabel}} &nbsp; {{review.SentimentScore}}</td></tr>{% endfor %}</tbody></table>{% else %}<p>Waiting for new events. <a href="/intake">Add a review</a></p>{% endif %}</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+MySQL 8.0.46, lower_case_table_names=0
+test_01_catalog
+test_02_intake_and_replay
+test_03_holdout_exclusion
+test_04_decision_price_and_replay
+test_05_decline_and_invalid_quote
+test_06_delivery
+test_07_competing_buyers
+test_08_bad_request
+test_09_mutated_source
+test_10_publication_rollback
+test_11_unmapped_product
+Ran 11 tests in 20.301s
+OK
+
+MySQL 8.0.46, lower_case_table_names=1
+test_01_catalog
+test_02_intake_and_replay
+test_03_holdout_exclusion
+test_04_decision_price_and_replay
+test_05_decline_and_invalid_quote
+test_06_delivery
+test_07_competing_buyers
+test_08_bad_request
+test_09_mutated_source
+test_10_publication_rollback
+test_11_unmapped_product
+Ran 11 tests in 20.959s
+OK
+
